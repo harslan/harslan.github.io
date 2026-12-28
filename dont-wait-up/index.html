@@ -23,10 +23,11 @@ canvas.grab{cursor:grab}canvas.held{cursor:grabbing}
 nav{position:fixed;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:10px;pointer-events:none;transition:opacity .4s}
 nav[hidden]{display:none}
 button{pointer-events:auto;min-height:44px;padding:0 20px;border:0;border-radius:22px;font:600 16px Figtree,system-ui,sans-serif;color:#fff;background:rgba(255,255,255,.14);cursor:pointer}
+#now{pointer-events:auto;min-height:44px;padding:0 20px;border-radius:22px;font:600 16px Figtree,system-ui,sans-serif;color:#1d1c21;background:#fff;text-decoration:none;display:inline-flex;align-items:center}#now[hidden]{display:none}#now:focus-visible{outline:3px solid #9fd0ff;outline-offset:3px}
 button:hover{background:rgba(255,255,255,.24)}button:focus-visible,canvas:focus-visible{outline:3px solid #9fd0ff;outline-offset:-3px}
 </style></head><body>
 <canvas id="stage" tabindex="0" role="slider" aria-label="How hard should it think about what to eat tonight?" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" aria-valuetext="Shrug"></canvas>
-<nav id="bar"><button id="watch">Watch it happen</button></nav>
+<nav id="bar"><button id="watch">Watch it happen</button><a id="now" href="https://harslan.github.io/still-thinking/" hidden>Where is he now?</a></nav>
 <script>
 // "Don't wait up" - a thinking slider that takes the question seriously.
 // Everything is drawn from the clock: draw(ctx, W, H, t, live)
@@ -461,7 +462,7 @@ const tick=i=>{if(!ac)return;const n=ac.currentTime,f=440*2**((SCALE[i]-69)/12);
 /* story */
 const say=i=>{answer=LEVELS[i][2];note=i===6?'Thought until 4 a.m.':'Thought for '+LEVELS[i][1];popT=performance.now()};
 const setLevel=()=>{const n=Math.round(x*NL);if(n!==lv){lv=n;tick(n);cv.setAttribute('aria-valuenow',n);cv.setAttribute('aria-valuetext',LEVELS[n][0]+', '+LEVELS[n][1])}};
-const buttons=s=>{bar.hidden=!s;if(s)btn.textContent=s};
+const buttons=s=>{bar.hidden=!s;document.getElementById('now').hidden=s!=='Ask again';if(s)btn.textContent=s};
 const film=(at,mine)=>{mode='film';t=at;own=!!mine;held=false;cv.className='';buttons('');play(at)};
 const reset=()=>{hush();mode='pick';t=.3;x=0;lv=0;answer=note='';touched=false;idle=0;auto=false;own=false;cv.className='grab';buttons('Watch it happen');cv.setAttribute('aria-valuenow',0);cv.setAttribute('aria-valuetext','Shrug')};
 const letGo=()=>{held=false;cv.className='grab';idle=0;
